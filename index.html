@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Biodata Anggota Ikrimah</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; background: url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed; background-size: cover; box-sizing: border-box; }
+        body::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 0; }
+        .container { position: relative; background: rgba(255,255,255,0.95); padding: 25px; border-radius: 15px; width: 100%; max-width: 450px; z-index: 1; }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 20px; }
+        label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #444; }
+        input, textarea { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 15px; background: #27ae60; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Biodata Anggota Ikrimah</h2>
+        <form id="formMasjid">
+            <label>Nama Lengkap</label>
+            <input type="text" id="nama" required>
+            
+            <label>Tempat, Tanggal Lahir</label>
+            <input type="text" id="ttl" required>
+            
+            <label>Usia</label>
+            <input type="text" id="usia" required>
+
+            <label>Asal Sekolah</label>
+            <input type="text" id="sekolah" required>
+
+            <label>Kelas</label>
+            <input type="text" id="kelas" required>
+
+            <label>Nama Orang Tua</label>
+            <input type="text" id="ortu" required>
+
+            <label>WhatsApp</label>
+            <input type="tel" id="wa" placeholder="08..." required>
+            
+            <label>Alasan Ikut Ikrimah</label>
+            <textarea id="alasan" rows="2" required></textarea>
+
+            <label>Motto</label>
+            <textarea id="motto" rows="2"></textarea>
+            
+            <button type="submit" id="btnKirim">Kirim Sekarang</button>
+        </form>
+    </div>
+
+    <script>
+        // Gunakan URL dari gambar Pengaturan API kamu
+        const SUPABASE_URL = 'https://wbgvaeulnbqjrrkcrsid.supabase.co'; 
+        const SUPABASE_KEY = 'MASUKKAN_ANON_PUBLIC_KEY_KAMU'; // Ambil dari menu Kunci API
+        
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        document.getElementById('formMasjid').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnKirim');
+            btn.disabled = true;
+            btn.innerText = "Mengirim...";
+
+            // Bagian ini HARUS sama persis dengan nama kolom di Supabase kamu
+            const dataPendaftar = {
+                "Nama lengkap": document.getElementById('nama').value,
+                "Tempat Tgl Lahir": document.getElementById('ttl').value,
+                "Usia": document.getElementById('usia').value,
+                "Asal Sekolah": document.getElementById('sekolah').value,
+                "Kelas": document.getElementById('kelas').value,
+                "Nama orang Tua": document.getElementById('ortu').value,
+                "WhatsApp": document.getElementById('wa').value,
+                "Alasan ikut menjadi Anggota Ikrimah": document.getElementById('alasan').value,
+                "Motto": document.getElementById('motto').value
+            };
+
+            try {
+                const { error } = await supabaseClient
+                    .from('pendaftaraan') // Nama tabel sesuai gambar kamu
+                    .insert([dataPendaftar]);
+
+                if (error) throw error;
+                alert("Data berhasil masuk!");
+                document.getElementById('formMasjid').reset();
+            } catch (err) {
+                alert("Gagal: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Kirim Sekarang";
+            }
+        };
+    </script>
+</body>
+</html>
